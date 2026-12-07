@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#09090f">
+    <meta name="description" content="NOVA Music — Feel Every Beat.">
+
+    <title>NOVA — Premium Music Player</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <span>NOVA<span class="brand-light">MUSIC</span></span>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MENU</p>
+
+            <button class="nav-item active" data-page="home">
+                <span>⌂</span> Home
+            </button>
+
+            <button class="nav-item" data-page="discover">
+                <span>◉</span> Discover
+            </button>
+
+            <button class="nav-item" data-page="library">
+                <span>▤</span> My Library
+            </button>
+
+            <button class="nav-item" data-page="favorites">
+                <span>♡</span> Favorites
+            </button>
+
+            <button class="nav-item" data-page="recent">
+                <span>◷</span> Recently Played
+            </button>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="section-heading">
+                <p class="section-label">YOUR PLAYLISTS</p>
+                <button id="createPlaylistBtn" class="small-add">+</button>
+            </div>
+
+            <div id="playlistList" class="playlist-list"></div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <span class="upgrade-icon">✦</span>
+                <h3>Feel the music.</h3>
+                <p>Your sound. Your world.</p>
+            </div>
+
+            <button id="themeToggle" class="theme-toggle">
+                ◐ <span>Change Theme</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menuToggle" class="icon-button">☰</button>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search songs, artists, albums..."
+                    autocomplete="off"
+                >
+                <kbd>⌘ K</kbd>
+            </div>
+
+            <div class="topbar-actions">
+                <button id="queueToggle" class="icon-button" title="Queue">☷</button>
+                <button id="profileButton" class="profile-avatar">N</button>
+            </div>
+
+        </header>
+
+
+        <!-- HOME PAGE -->
+
+        <section class="page active" id="homePage">
+
+            <div class="welcome-row">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL SOUNDSPACE</p>
+                    <h1>Good music.<br><span>Good mood.</span></h1>
+                    <p class="welcome-description">
+                        Discover your next favourite sound.
+                    </p>
+                </div>
+
+                <div class="equalizer-decoration">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+
+            <!-- FEATURED -->
+
+            <section class="featured-section">
+
+                <div class="featured-card">
+
+                    <div class="featured-content">
+                        <span class="featured-tag">✦ EDITOR'S PICK</span>
+
+                        <h2>Music for<br>every moment.</h2>
+
+                        <p>
+                            Explore a collection of sounds
+                            curated for your day.
+                        </p>
+
+                        <button id="featuredPlayBtn" class="primary-button">
+                            ▶ Explore Music
+                        </button>
+                    </div>
+
+                    <div class="featured-art">
+                        <div class="art-circle circle-one"></div>
+                        <div class="art-circle circle-two"></div>
+                        <div class="art-circle circle-three">♫</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK PICKS -->
+
+            <section class="content-section">
+
+                <div class="section-title-row">
+                    <div>
+                        <p class="eyebrow">MADE FOR YOU</p>
+                        <h2>Quick picks</h2>
+                    </div>
+
+                    <button class="text-button" data-page="discover">
+                        See all →
+                    </button>
+                </div>
+
+                <div class="quick-picks-grid" id="quickPicks"></div>
+
+            </section>
+
+
+            <!-- TRENDING -->
+
+            <section class="content-section">
+
+                <div class="section-title-row">
+                    <div>
+                        <p class="eyebrow">WHAT'S HOT</p>
+                        <h2>Trending now</h2>
+                    </div>
+                </div>
+
+                <div class="trending-grid" id="trendingSongs"></div>
+
+            </section>
+
+
+            <!-- ALL TRACKS -->
+
+            <section class="content-section">
+
+                <div class="section-title-row">
+                    <div>
+                        <p class="eyebrow">YOUR SOUNDTRACK</p>
+                        <h2>All songs</h2>
+                    </div>
+                </div>
+
+                <div class="track-table">
+
+                    <div class="track-table-header">
+                        <span>#</span>
+                        <span>TRACK</span>
+                        <span>ALBUM</span>
+                        <span>TIME</span>
+                        <span>♡</span>
+                    </div>
+
+                    <div id="songList"></div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- DISCOVER PAGE -->
+
+        <section class="page" id="discoverPage">
+
+            <div class="page-heading">
+                <p class="eyebrow">EXPLORE YOUR SOUND</p>
+                <h1>Discover</h1>
+                <p>Find something new to love.</p>
+            </div>
+
+            <div class="category-list" id="categoryList">
+                <button class="category-chip active" data-category="All">All</button>
+                <button class="category-chip" data-category="Pop">Pop</button>
+                <button class="category-chip" data-category="Electronic">Electronic</button>
+                <button class="category-chip" data-category="Chill">Chill</button>
+                <button class="category-chip" data-category="Classical">Classical</button>
+            </div>
+
+            <div id="discoverSongs" class="discover-grid"></div>
+
+        </section>
+
+
+        <!-- LIBRARY PAGE -->
+
+        <section class="page" id="libraryPage">
+
+            <div class="page-heading">
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h1>My Library</h1>
+                <p>Everything you love, in one place.</p>
+            </div>
+
+            <div id="librarySongs" class="library-grid"></div>
+
+        </section>
+
+
+        <!-- FAVORITES PAGE -->
+
+        <section class="page" id="favoritesPage">
+
+            <div class="page-heading">
+                <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                <h1>Favorites ♡</h1>
+                <p>Your most-loved tracks.</p>
+            </div>
+
+            <div id="favoriteSongs" class="library-grid"></div>
+
+        </section>
+
+
+        <!-- RECENT PAGE -->
+
+        <section class="page" id="recentPage">
+
+            <div class="page-heading">
+                <p class="eyebrow">YOUR LISTENING HISTORY</p>
+                <h1>Recently Played</h1>
+                <p>Back to the sounds you enjoyed.</p>
+            </div>
+
+            <div id="recentSongs" class="library-grid"></div>
+
+        </section>
+
+
+        <!-- SEARCH PAGE -->
+
+        <section class="page" id="searchPage">
+
+            <div class="page-heading">
+                <p class="eyebrow">FIND YOUR SOUND</p>
+                <h1>Search results</h1>
+                <p id="searchDescription">Explore matching tracks.</p>
+            </div>
+
+            <div id="searchResults" class="library-grid"></div>
+
+        </section>
+
+
+        <!-- PROFILE MODAL -->
+
+        <div class="modal" id="profileModal">
+
+            <div class="modal-card">
+
+                <button class="modal-close" data-close="profileModal">×</button>
+
+                <p class="eyebrow">YOUR ACCOUNT</p>
+                <h2>Profile Settings</h2>
+
+                <label for="profileName">Display name</label>
+                <input id="profileName" type="text" maxlength="30" placeholder="Your name">
+
+                <button id="saveProfileBtn" class="primary-button">
+                    Save Profile
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PLAYLIST MODAL -->
+
+        <div class="modal" id="playlistModal">
+
+            <div class="modal-card">
+
+                <button class="modal-close" data-close="playlistModal">×</button>
+
+                <p class="eyebrow">CREATE YOUR COLLECTION</p>
+                <h2>New Playlist</h2>
+
+                <input id="playlistNameInput" type="text" maxlength="40"
+                    placeholder="Enter playlist name">
+
+                <button id="savePlaylistBtn" class="primary-button">
+                    Create Playlist
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUEUE PANEL -->
+
+        <aside class="queue-panel" id="queuePanel">
+
+            <div class="queue-header">
+                <div>
+                    <p class="eyebrow">UP NEXT</p>
+                    <h2>Playing Queue</h2>
+                </div>
+
+                <button id="closeQueueBtn" class="icon-button">×</button>
+            </div>
+
+            <div id="queueList" class="queue-list"></div>
+
+        </aside>
+
+
+    </main>
+
+</div>
+
+
+<!-- BOTTOM MUSIC PLAYER -->
+
+<footer class="music-player">
+
+    <div class="now-playing">
+
+        <img id="playerArtwork"
+            src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=200"
+            alt="Album artwork">
+
+        <div class="track-details">
+            <h4 id="playerTitle">Choose a song</h4>
+            <p id="playerArtist">NOVA Music</p>
+        </div>
+
+        <button id="playerFavoriteBtn" class="player-heart">♡</button>
+
+    </div>
+
+
+    <div class="player-center">
+
+        <div class="player-controls">
+
+            <button id="shuffleBtn" class="control-button" title="Shuffle">⤨</button>
+
+            <button id="previousBtn" class="control-button" title="Previous">◀</button>
+
+            <button id="playPauseBtn" class="play-button" title="Play">▶</button>
+
+            <button id="nextBtn" class="control-button" title="Next">▶</button>
+
+            <button id="repeatBtn" class="control-button" title="Repeat">↻</button>
+
+        </div>
+
+        <div class="progress-container">
+
+            <span id="currentTime">0:00</span>
+
+            <input type="range" id="progressBar"
+                min="0" max="100" value="0">
+
+            <span id="duration">0:00</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="player-extra">
+
+        <button id="volumeButton" class="control-button">♫</button>
+
+        <input type="range" id="volumeSlider"
+            min="0" max="100" value="70">
+
+        <button id="expandPlayerBtn" class="control-button">⛶</button>
+
+    </div>
+
+</footer>
+
+
+<!-- AUDIO ENGINE -->
+
+<audio id="audioPlayer" preload="metadata"></audio>
+
+
+<!-- TOAST NOTIFICATIONS -->
+
+<div id="toastContainer" class="toast-container"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
